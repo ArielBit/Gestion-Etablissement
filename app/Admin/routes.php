@@ -8,6 +8,14 @@ use App\Admin\Controllers\PaiementButtonController;
 use App\Admin\Controllers\DonnateurButtonController;
 use App\Admin\Controllers\BulletinsMatiereController;
 use App\Admin\Controllers\Evaluation;
+use App\Admin\Controllers\SuiviDisciplinaireController;
+use App\Admin\Controllers\EmploisDuTempsClasseController;
+use App\Admin\Controllers\EmploiDuTempsProfController;
+use App\Admin\Controllers\EmploiDuTempsClasseProfController;
+use App\Admin\Controllers\EmploiDuTempsVigileController;
+use App\Admin\Controllers\EmploiDuTempsVigilesController;
+use App\Admin\Controllers\EmploiDuTempsPersonnelNettoyageController;
+use App\Admin\Controllers\EmploiDuTempsPersonnelsNettoyageController;
 
 Admin::routes();
 Route::group([
@@ -16,13 +24,68 @@ Route::group([
     'middleware'    => config('admin.route.middleware'),
     'as'            => config('admin.route.prefix') . '.',
 ], function (Router $router) {
-    //Notes evaluations
+
+// Emploi du temps d'un agent de nettoyage (EmploiDuTempsPersonnelNettoyageController)
+$router->post('emploi-personnel-nettoyage/row/add', [EmploiDuTempsPersonnelNettoyageController::class, 'addRow']);
+$router->post('emploi-personnel-nettoyage/cell/save', [EmploiDuTempsPersonnelNettoyageController::class, 'saveCell']);
+$router->delete('emploi-personnel-nettoyage/cell/{id}', [EmploiDuTempsPersonnelNettoyageController::class, 'deleteCell']);
+
+
+// Programme global de tous les personnels de nettoyage (EmploiDuTempsPersonnelsNettoyageController)
+$router->post('emploi-personnels-nettoyage/row/add', [EmploiDuTempsPersonnelsNettoyageController::class, 'addRow']);
+$router->post('emploi-personnels-nettoyage/cell/save', [EmploiDuTempsPersonnelsNettoyageController::class, 'saveCell']);
+$router->delete('emploi-personnels-nettoyage/cell/{id}', [EmploiDuTempsPersonnelsNettoyageController::class, 'deleteCell']);
+
+
+    // Emploi du temps d'un vigile (EmploiDuTempsVigileController)
+    $router->post('emploi-du-temps-vigile/row/add', [EmploiDuTempsVigileController::class, 'addRow']);
+    $router->post('emploi-du-temps-vigile/cell/save', [EmploiDuTempsVigileController::class, 'saveCell']);
+    $router->delete('emploi-du-temps-vigile/cell/{id}', [EmploiDuTempsVigileController::class, 'deleteCell']);
+    
+
+// Programme global de tous les vigiles (EmploiDuTempsVigilesController)
+    $router->post('emploi-du-temps-vigiles/row/add', [EmploiDuTempsVigilesController::class, 'addRow']);
+    $router->post('emploi-du-temps-vigiles/cell/save', [EmploiDuTempsVigilesController::class, 'saveCell']);
+    $router->delete('emploi-du-temps-vigiles/cell/{id}', [EmploiDuTempsVigilesController::class, 'deleteCell']);
+    
+
+    //Emplois du temps
+    $router->post('emplois-du-temps-classes/row/add', [EmploisDuTempsClasseController::class, 'addRow']);
+    $router->post('emplois-du-temps-classes/cell/save', [EmploisDuTempsClasseController::class, 'saveCell']);
+    $router->delete('emplois-du-temps-classes/cell/{id}', [EmploisDuTempsClasseController::class, 'deleteCell']);
+
+    //Emplois du Temps_Prof
+    $router->post('emploi-du-temps-prof/row/add', [EmploiDuTempsProfController::class, 'addRow']);
+    $router->post('emploi-du-temps-prof/cell/save', [EmploiDuTempsProfController::class, 'saveCell']);
+    $router->delete('emploi-du-temps-prof/cell/{id}', [EmploiDuTempsProfController::class, 'deleteCell']);
+    
+    //Emploi du Temps_Classe_Prof
+    $router->post('emplois-du-temps-classes-prof/row/add', [EmploiDuTempsClasseProfController::class, 'addRow']);
+    $router->post('emplois-du-temps-classes-prof/cell/save', [EmploiDuTempsClasseProfController::class, 'saveCell']);
+    $router->delete('emplois-du-temps-classes-prof/cell/{id}', [EmploiDuTempsClasseProfController::class, 'deleteCell']);
+    
+
+    //suivi disciplinaires
+    $router->get('suivi-disciplinaires/saisie-globale', [SuiviDisciplinaireController::class, 'saisieGlobale']);
+    $router->post('suivi-disciplinaires/saisie-globale', [SuiviDisciplinaireController::class, 'storeSaisieGlobale']);
+
+    //evaluation - bulletins
     $router->get('evaluations/saisie-globale', 'EvaluationController@saisieGlobale');
     $router->get('bulletins/calculer', 'BulletinController@calculerMoyennesGenerales');
     $router->post('evaluations/saisie-globale', 'EvaluationController@storeSaisieGlobale');
     $router->get('bulletins-matieres/calculer', [BulletinsMatiereController::class, 'calculerMoyennes']);
+
+
+    $router->resource('suivi-disciplinaires', SuiviDisciplinaireController::class);
     $router->resource('bulletins-matieres', BulletinsMatiereController::class);
     $router->resource('evaluations', EvaluationController::class);
+    $router->resource('emplois-du-temps-classes', EmploisDuTempsClasseController::class);
+    $router->resource('emploi-du-temps-prof', EmploiDuTempsProfController::class);
+    $router->resource('emplois-du-temps-classes-prof', EmploiDuTempsClasseProfController::class);
+    $router->resource('emploi-du-temps-vigile', EmploiDuTempsVigileController::class);
+    $router->resource('emploi-du-temps-vigiles', EmploiDuTempsVigilesController::class);
+    $router->resource('emploi-personnel-nettoyage', EmploiDuTempsPersonnelNettoyageController::class);
+    $router->resource('emploi-personnels-nettoyage', EmploiDuTempsPersonnelsNettoyageController::class);
 
     $router->get('/', 'HomeController@index')->name('home');
      //$router->resource('administrations', AdministrationController::class);
@@ -80,6 +143,7 @@ Route::group([
          $router->resource('apprenant-educ', ApprenantEducController::class);
           $router->resource('professeur-educ', ProfesseurEducController::class);
           $router->resource('matiere-classe', MatiereClasseController::class);
+          
 
            /*
         **PROFESSEUR

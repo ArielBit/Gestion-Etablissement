@@ -12,7 +12,7 @@ use Encore\Admin\Controllers\AdminController;
 use Encore\Admin\Grid;
 use Illuminate\Support\Facades\Auth;
 
-class ApprenanteducController extends AdminController
+class ApprenantEducController extends AdminController
 {
     protected $title = 'Apprenants de mes Niveaux et Classes';
 

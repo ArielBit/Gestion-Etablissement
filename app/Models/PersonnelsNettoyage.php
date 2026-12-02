@@ -50,4 +50,9 @@ class PersonnelsNettoyage extends Model
 	{
 		return $this->belongsTo(Personnel::class, 'personnels_id');
 	}
+
+	public function personnelsNettoyage()
+	{
+		return $this->hasMany(PersonnelsNettoyage::class, 'personnels_nettoyage_id',);
+	}
 }

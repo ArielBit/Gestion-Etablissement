@@ -54,6 +54,11 @@ class Vigile extends Model
 	{
 		return $this->belongsTo(Personnel::class, 'personnels_id');
 	}
+
+	public function emploisTemps()
+	{
+		return $this->hasMany(Vigile::class, 'vigiles_id');
+	}
 }
 
 
